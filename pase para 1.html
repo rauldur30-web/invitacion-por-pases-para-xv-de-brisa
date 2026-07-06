@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XV Años – Brisa Cristel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&family=Pinyon+Script&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:        #f2c4ce;
+    --rose-deep:   #e8a0b0;
+    --rose-light:  #fce8ed;
+    --rose-pale:   #fdf4f6;
+    --gold:        #c9a84c;
+    --gold-light:  #e8cc7a;
+    --gold-pale:   #f5e9c4;
+    --gold-dark:   #a07830;
+    --white:       #fff9fb;
+    --text-dark:   #4a2035;
+    --text-mid:    #7a4055;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--rose-pale);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ── CANVAS DE PARTÍCULAS ── */
+  #particles-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── WRAPPER PRINCIPAL ── */
+  .invitation {
+    position: relative;
+    z-index: 1;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 0 0 60px;
+  }
+
+  /* ── FONDO TEXTURA ── */
+  .texture-bg {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(242,196,206,.45) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(201,168,76,.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 60% 40%, rgba(252,232,237,.6) 0%, transparent 70%);
+    background-color: #fdf0f3;
+    z-index: 0;
+  }
+
+  /* ══════════════════ PORTADA ══════════════════ */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px 60px;
+    text-align: center;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(252,232,237,.95) 0%, transparent 55%),
+      radial-gradient(ellipse at 0% 60%, rgba(245,233,196,.35) 0%, transparent 50%),
+      radial-gradient(ellipse at 100% 60%, rgba(242,196,206,.4) 0%, transparent 50%);
+  }
+
+  /* Velo luminoso central */
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.55) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cover > * { position: relative; z-index: 1; }
+
+  .cover-frame {
+    position: relative;
+    padding: 50px 36px 44px;
+    width: 100%;
+  }
+
+  /* SVG border ornamento */
+  .cover-frame::before,
+  .cover-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .ornament-frame {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Esquinas ornamentales */
+  .corner {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.2;
+    filter: drop-shadow(0 0 3px rgba(201,168,76,.5));
+  }
+  .corner-tl { top: 0; left: 0; }
+  .corner-tr { top: 0; right: 0; transform: scaleX(-1); }
+  .corner-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+  .corner-br { bottom: 0; right: 0; transform: scale(-1); }
+
+  .side-line {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    height: 1px;
+    left: 60px; right: 60px;
+    opacity: .7;
+  }
+  .side-line.top    { top: 30px; }
+  .side-line.bottom { bottom: 30px; }
+  .side-line-v {
+    position: absolute;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+    width: 1px;
+    top: 60px; bottom: 60px;
+    opacity: .7;
+  }
+  .side-line-v.left  { left: 30px; }
+  .side-line-v.right { right: 30px; }
+
+  /* Badge "XV" */
+  .badge-xv {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 22px rgba(201,168,76,.5), 0 0 60px rgba(201,168,76,.15);
+    animation: pulse-gold 3s ease-in-out infinite;
+  }
+  .badge-xv span {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--white);
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+  @keyframes pulse-gold {
+    0%,100% { box-shadow: 0 0 22px rgba(201,168,76,.5), 0 0 60px rgba(201,168,76,.15); }
+    50%      { box-shadow: 0 0 32px rgba(201,168,76,.8), 0 0 80px rgba(201,168,76,.25); }
+  }
+
+  .cover-eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp .8s .4s ease forwards;
+  }
+
+  .cover-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(52px, 14vw, 72px);
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-light) 40%, var(--gold) 60%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 4px rgba(160,120,48,.3));
+    animation: shimmer 4s linear infinite, fadeUp .9s .6s ease both;
+    background-size: 200% auto;
+    margin-bottom: 4px;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  .cover-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(58px, 15vw, 82px);
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s 1s linear infinite, fadeUp 1s .8s ease both;
+    background-size: 200% auto;
+    filter: drop-shadow(0 3px 8px rgba(160,120,48,.25));
+  }
+
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px auto;
+    width: fit-content;
+  }
+  .divider-ornament .line {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .divider-ornament .line.r { background: linear-gradient(90deg, var(--gold), transparent); }
+  .divider-ornament .diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 6px rgba(201,168,76,.6);
+  }
+
+  .cover-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp .9s 1.2s ease forwards;
+    margin-bottom: 30px;
+  }
+
+  .cover-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    background: linear-gradient(135deg, rgba(245,233,196,.6), rgba(252,232,237,.8));
+    border: 1px solid rgba(201,168,76,.4);
+    padding: 12px 28px;
+    display: inline-block;
+    opacity: 0;
+    animation: fadeUp .9s 1.5s ease forwards;
+  }
+
+  /* Flores decorativas */
+  .flower {
+    position: absolute;
+    pointer-events: none;
+    opacity: .85;
+    animation: floatFlower 6s ease-in-out infinite;
+  }
+  .flower svg { display: block; }
+
+  @keyframes floatFlower {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    33%      { transform: translateY(-8px) rotate(3deg); }
+    66%      { transform: translateY(4px) rotate(-2deg); }
+  }
+
+  /* ══════════════════ SECCIONES GENERALES ══════════════════ */
+  .section {
+    padding: 60px 28px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .9s ease, transform .9s ease;
+  }
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-inner {
+    background: linear-gradient(160deg, rgba(255,249,251,.92) 0%, rgba(252,232,237,.7) 100%);
+    border: 1px solid rgba(201,168,76,.25);
+    border-radius: 2px;
+    padding: 44px 32px;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(160,80,100,.08), 0 2px 8px rgba(201,168,76,.1);
+    backdrop-filter: blur(4px);
+  }
+
+  .section-inner::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(201,168,76,.15);
+    border-radius: 1px;
+    pointer-events: none;
+  }
+
+  .section-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 44px;
+    color: var(--gold-dark);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .section-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--text-mid);
+    text-align: center;
+    font-style: italic;
+  }
+
+  .section-detail {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  .gold-hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px 0;
+  }
+
+  /* ══════════════════ CEREMONIA ══════════════════ */
+  .church-icon {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .church-icon svg { fill: var(--gold); opacity: .85; }
+
+  .time-badge {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--gold);
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding: 6px 24px;
+    margin: 14px 0 20px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 12px rgba(201,168,76,.4);
+  }
+
+  /* ══════════════════ BENDICIÓN ══════════════════ */
+  .blessing-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--text-mid);
+    text-align: center;
+    line-height: 2;
+  }
+  .blessing-names strong {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    color: var(--gold-dark);
+    display: block;
+  }
+
+  /* ══════════════════ CONFIRMACIÓN ══════════════════ */
+  .rsvp-section { text-align: center; }
+
+  .rsvp-intro {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    color: var(--gold-dark);
+    margin-bottom: 10px;
+  }
+  .rsvp-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--text-mid);
+    margin-bottom: 30px;
+  }
+
+  .btn-rsvp {
+    display: inline-block;
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--white);
+    padding: 16px 44px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+    background-size: 200% auto;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background-position .5s ease, box-shadow .3s ease;
+    box-shadow: 0 4px 20px rgba(160,120,48,.4);
+    animation: shimmer-btn 3s linear infinite;
+  }
+  @keyframes shimmer-btn {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  .btn-rsvp::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 1px solid rgba(255,255,255,.3);
+    pointer-events: none;
+  }
+  .btn-rsvp:hover {
+    box-shadow: 0 6px 30px rgba(160,120,48,.6);
+    transform: translateY(-1px);
+  }
+
+  /* ══════════════════ LUGAR ══════════════════ */
+  .venue-card {
+    text-align: center;
+  }
+  .venue-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+  .venue-addr {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 6px;
+  }
+  .venue-ref {
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .passes-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    padding: 10px 32px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--gold-dark);
+    letter-spacing: 2px;
+    background: rgba(245,233,196,.25);
+    margin-top: 10px;
+  }
+
+  /* ══════════════════ CIERRE ══════════════════ */
+  .closing {
+    text-align: center;
+    padding: 60px 28px 30px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .9s ease, transform .9s ease;
+  }
+  .closing.visible { opacity: 1; transform: translateY(0); }
+
+  .closing-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 56px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+    background-size: 200% auto;
+  }
+
+  .closing-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--text-mid);
+    margin-top: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* ══════════════════ ANIMACIONES ══════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollBounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(6px); }
+  }
+  @keyframes scrollDot {
+    0%   { cy: 9; opacity: .7; }
+    80%  { opacity: .2; }
+    100% { cy: 22; opacity: 0; }
+  }
+
+  /* ══════════════════ RESPONSIVE ══════════════════ */
+  @media (max-width: 400px) {
+    .cover-title { font-size: 48px; }
+    .cover-name  { font-size: 40px; }
+    .section-inner { padding: 34px 22px; }
+  }
+  @media (min-width: 600px) {
+    .invitation { padding: 0 20px 80px; }
+  }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Fondo textura -->
+<div class="texture-bg"></div>
+
+<!-- Partículas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ── REPRODUCTOR DE MÚSICA ── -->
+<audio id="bg-audio" loop preload="auto">
+  <source src="https://www.dropbox.com/scl/fi/uh2g7bpvo7qjxlk3u9d24/Billie-Eilish-BIRDS-OF-A-FEATHER-Official-Music-Video.mp3?rlkey=kc1vckcxdvh3803vaqkxpd3lv&st=irsmk7kt&dl=1" type="audio/mpeg">
+</audio>
+
+<div id="music-btn" title="Música" style="
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a07830, #e8cc7a, #a07830);
+  background-size: 200% auto;
+  box-shadow: 0 4px 18px rgba(160,120,48,.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: shimmer-btn 3s linear infinite;
+  transition: transform .2s ease, box-shadow .2s ease;
+">
+  <svg id="music-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Nota musical - estado PLAY -->
+    <path d="M9 18V6l12-2v12" stroke="#fff9fb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="6" cy="18" r="3" stroke="#fff9fb" stroke-width="1.6"/>
+    <circle cx="18" cy="16" r="3" stroke="#fff9fb" stroke-width="1.6"/>
+  </svg>
+</div>
+
+<style>
+  #music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 24px rgba(160,120,48,.7);
+  }
+  @keyframes spin-note {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  #music-btn.playing svg {
+    animation: spin-note 4s linear infinite;
+  }
+</style>
+
+<script>
+(function () {
+  const audio = document.getElementById('bg-audio');
+  const btn   = document.getElementById('music-btn');
+  let playing = false;
+
+  // Intento de autoplay al cargar
+  window.addEventListener('load', () => {
+    audio.volume = 0.5;
+    audio.play().then(() => {
+      playing = true;
+      btn.classList.add('playing');
+    }).catch(() => {
+      // Autoplay bloqueado por el navegador — el usuario deberá pulsar el botón
+    });
+  });
+
+  btn.addEventListener('click', () => {
+    if (playing) {
+      audio.pause();
+      playing = false;
+      btn.classList.remove('playing');
+    } else {
+      audio.play();
+      playing = true;
+      btn.classList.add('playing');
+    }
+  });
+})();
+</script>
+
+<div class="invitation">
+
+  <!-- ════════════ PORTADA ════════════ -->
+  <section class="cover">
+
+    <!-- Flores decorativas portada -->
+    <div class="flower" style="top:2%;left:2%;animation-delay:0s;">
+      <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <g opacity=".88">
+          <!-- Pétalos -->
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9" transform="rotate(45 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" opacity=".85" transform="rotate(90 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" opacity=".85" transform="rotate(135 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9" transform="rotate(180 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9" transform="rotate(225 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" opacity=".85" transform="rotate(270 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" opacity=".85" transform="rotate(315 45 45)"/>
+          <circle cx="45" cy="45" r="12" fill="#e8cc7a"/>
+          <circle cx="45" cy="45" r="7" fill="#c9a84c"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="flower" style="top:3%;right:2%;animation-delay:1.5s;transform:scale(.75);">
+      <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <g opacity=".8">
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" opacity=".9"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" opacity=".9" transform="rotate(60 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" opacity=".9" transform="rotate(120 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" opacity=".9" transform="rotate(180 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" opacity=".9" transform="rotate(240 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" opacity=".9" transform="rotate(300 45 45)"/>
+          <circle cx="45" cy="45" r="11" fill="#f5e9c4"/>
+          <circle cx="45" cy="45" r="6" fill="#c9a84c"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="flower" style="bottom:8%;left:4%;animation-delay:2s;transform:scale(.65) rotate(-20deg);">
+      <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="45" cy="22" rx="8" ry="18" fill="#f9dce3" opacity=".9"/>
+        <ellipse cx="45" cy="22" rx="8" ry="18" fill="#f9dce3" opacity=".9" transform="rotate(72 45 45)"/>
+        <ellipse cx="45" cy="22" rx="8" ry="18" fill="#f9dce3" opacity=".9" transform="rotate(144 45 45)"/>
+        <ellipse cx="45" cy="22" rx="8" ry="18" fill="#f9dce3" opacity=".9" transform="rotate(216 45 45)"/>
+        <ellipse cx="45" cy="22" rx="8" ry="18" fill="#f9dce3" opacity=".9" transform="rotate(288 45 45)"/>
+        <circle cx="45" cy="45" r="10" fill="#e8cc7a"/>
+        <circle cx="45" cy="45" r="5" fill="#a07830"/>
+      </svg>
+    </div>
+
+    <div class="flower" style="bottom:10%;right:3%;animation-delay:.8s;transform:scale(.7) rotate(15deg);">
+      <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".85"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".85" transform="rotate(45 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#fce8ed" opacity=".8" transform="rotate(90 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#fce8ed" opacity=".8" transform="rotate(135 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".85" transform="rotate(180 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".85" transform="rotate(225 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#fce8ed" opacity=".8" transform="rotate(270 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#fce8ed" opacity=".8" transform="rotate(315 45 45)"/>
+        <circle cx="45" cy="45" r="12" fill="#e8cc7a"/>
+        <circle cx="45" cy="45" r="7" fill="#c9a84c"/>
+      </svg>
+    </div>
+
+    <!-- Flores laterales centrales extra -->
+    <div class="flower" style="top:38%;left:0%;animation-delay:1.2s;transform:scale(.55) rotate(10deg);opacity:.6;">
+      <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" transform="rotate(72 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" transform="rotate(144 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" transform="rotate(216 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" transform="rotate(288 45 45)"/>
+        <circle cx="45" cy="45" r="11" fill="#f5e9c4"/>
+        <circle cx="45" cy="45" r="6" fill="#c9a84c"/>
+      </svg>
+    </div>
+    <div class="flower" style="top:42%;right:0%;animation-delay:2.5s;transform:scale(.5) rotate(-8deg);opacity:.6;">
+      <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" transform="rotate(60 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" transform="rotate(120 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" transform="rotate(180 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" transform="rotate(240 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" transform="rotate(300 45 45)"/>
+        <circle cx="45" cy="45" r="12" fill="#e8cc7a"/>
+        <circle cx="45" cy="45" r="7" fill="#c9a84c"/>
+      </svg>
+    </div>
+
+    <div class="cover-frame">
+      <!-- Marco ornamental SVG -->
+      <svg class="corner corner-tl" viewBox="0 0 60 60"><path d="M2 58 L2 10 Q2 2 10 2 L58 2" stroke-linecap="round"/><path d="M2 30 L2 18" opacity=".4"/><path d="M30 2 L18 2" opacity=".4"/><circle cx="8" cy="8" r="3" fill="rgba(201,168,76,.4)" stroke="none"/></svg>
+      <svg class="corner corner-tr" viewBox="0 0 60 60"><path d="M2 58 L2 10 Q2 2 10 2 L58 2" stroke-linecap="round"/><path d="M2 30 L2 18" opacity=".4"/><path d="M30 2 L18 2" opacity=".4"/><circle cx="8" cy="8" r="3" fill="rgba(201,168,76,.4)" stroke="none"/></svg>
+      <svg class="corner corner-bl" viewBox="0 0 60 60"><path d="M2 58 L2 10 Q2 2 10 2 L58 2" stroke-linecap="round"/><path d="M2 30 L2 18" opacity=".4"/><path d="M30 2 L18 2" opacity=".4"/><circle cx="8" cy="8" r="3" fill="rgba(201,168,76,.4)" stroke="none"/></svg>
+      <svg class="corner corner-br" viewBox="0 0 60 60"><path d="M2 58 L2 10 Q2 2 10 2 L58 2" stroke-linecap="round"/><path d="M2 30 L2 18" opacity=".4"/><path d="M30 2 L18 2" opacity=".4"/><circle cx="8" cy="8" r="3" fill="rgba(201,168,76,.4)" stroke="none"/></svg>
+      <div class="side-line top"></div>
+      <div class="side-line bottom"></div>
+      <div class="side-line-v left"></div>
+      <div class="side-line-v right"></div>
+
+      <p class="cover-eyebrow">Una celebración especial</p>
+
+      <div class="badge-xv"><span>XV</span></div>
+      <h1 class="cover-title">Mis XV Años</h1>
+      <h2 class="cover-name">Brisa Cristel</h2>
+
+      <div class="divider-ornament" style="opacity:0;animation:fadeUp .8s 1.1s ease forwards;">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+          <path d="M12 2 C9 2 6 5 6 8 C6 11 8 13 10 14 L10 16 L14 16 L14 14 C16 13 18 11 18 8 C18 5 15 2 12 2Z M10 17 L14 17 L13 21 L11 21 Z" fill="none" stroke="#c9a84c" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <div class="diamond"></div>
+        <div class="line r"></div>
+      </div>
+
+      <p class="cover-subtitle">
+        Acompáñame a celebrar<br>este día inolvidable
+      </p>
+
+      <div class="cover-date">Sábado 25 · Julio · 2026</div>
+
+      <!-- Scroll hint -->
+      <div style="margin-top:36px;opacity:0;animation:fadeUp .8s 2s ease forwards;">
+        <svg width="20" height="32" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;animation:scrollBounce 2s ease-in-out infinite;">
+          <rect x="1" y="1" width="18" height="30" rx="9" fill="none" stroke="rgba(201,168,76,.5)" stroke-width="1.2"/>
+          <circle cx="10" cy="9" r="2.5" fill="#c9a84c" opacity=".7" style="animation:scrollDot 2s ease-in-out infinite;"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ CEREMONIA ════════════ -->
+  <section class="section" id="s-ceremony">
+    <div class="section-inner">
+      <p class="section-label">Ceremonia Religiosa</p>
+
+      <div class="church-icon">
+        <svg width="64" height="72" viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="churchgold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e8cc7a"/>
+              <stop offset="50%" stop-color="#c9a84c"/>
+              <stop offset="100%" stop-color="#a07830"/>
+            </linearGradient>
+          </defs>
+          <!-- Cruz en la cima -->
+          <rect x="30" y="1" width="4" height="12" rx="1" fill="url(#churchgold)"/>
+          <rect x="26" y="4" width="12" height="3" rx="1" fill="url(#churchgold)"/>
+          <!-- Techo / campanario -->
+          <polygon points="32,13 20,26 44,26" fill="url(#churchgold)" opacity=".9"/>
+          <!-- Torre campanario -->
+          <rect x="24" y="26" width="16" height="14" rx="1" fill="url(#churchgold)" opacity=".85"/>
+          <!-- Ventana campanario -->
+          <rect x="29" y="29" width="6" height="7" rx="3" fill="rgba(252,232,237,.6)" stroke="#a07830" stroke-width=".8"/>
+          <!-- Cuerpo principal iglesia -->
+          <rect x="10" y="40" width="44" height="32" rx="1.5" fill="url(#churchgold)" opacity=".75"/>
+          <!-- Techo cuerpo principal -->
+          <polygon points="7,40 32,28 57,40" fill="url(#churchgold)" opacity=".95"/>
+          <!-- Puerta arco -->
+          <rect x="26" y="54" width="12" height="18" rx="6" fill="rgba(252,232,237,.55)" stroke="#a07830" stroke-width=".8"/>
+          <!-- Ventanas laterales -->
+          <rect x="14" y="46" width="8" height="10" rx="4" fill="rgba(252,232,237,.5)" stroke="#a07830" stroke-width=".7"/>
+          <rect x="42" y="46" width="8" height="10" rx="4" fill="rgba(252,232,237,.5)" stroke="#a07830" stroke-width=".7"/>
+          <!-- Brillo sutil techo -->
+          <polygon points="7,40 32,28 34,29 9,41" fill="rgba(255,255,255,.15)"/>
+        </svg>
+      </div>
+
+      <h2 class="section-title">Ceremonia</h2>
+      <div class="section-detail" style="font-size:18px;font-family:'Playfair Display',serif;">Iglesia San Andrés Apóstol</div>
+      <div class="section-detail" style="font-size:14px;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text-mid);margin-top:4px;">San Andrés Ahuashuatepec, Tzompantepec</div>
+      <div style="text-align:center;margin:10px 0;">
+        <span class="time-badge">2:00 pm</span>
+      </div>
+
+      <hr class="gold-hr">
+
+      <p class="section-text">
+        Este será un día muy especial, en el cual quiero dar gracias primeramente a Dios por permitirme seguir con vida.<br><br>
+        A mis padres, abuelos, tíos, amigos y demás familiares, por verme crecer y acompañarme en esta etapa de mi vida.<br><br>
+        Los días especiales siempre llegan, pero los inolvidables se vuelven únicos por las personas que forman parte de esos recuerdos, y por eso quiero que me acompañes este día tan importante para mí.
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════ BENDICIÓN ════════════ -->
+  <section class="section" id="s-blessing">
+    <div class="section-inner" style="text-align:center;">
+      <p class="section-label">Con la bendición de Dios</p>
+      <h2 class="section-title">Familia <span style="font-family:'Pinyon Script',cursive;font-size:50px;vertical-align:middle;line-height:1;">y</span> Padrinos</h2>
+
+      <!-- Flores pequeñas bendición -->
+      <div style="position:relative;margin:10px 0 20px;">
+        <svg width="100%" height="30" viewBox="0 0 300 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="15" x2="300" y2="15" stroke="#c9a84c" stroke-width=".8" opacity=".5"/>
+          <g transform="translate(50,15)"><circle r="4" fill="#f2c4ce"/><circle r="2" fill="#c9a84c"/></g>
+          <g transform="translate(150,15)"><circle r="5" fill="#f9dce3"/><circle r="2.5" fill="#e8cc7a"/></g>
+          <g transform="translate(250,15)"><circle r="4" fill="#f2c4ce"/><circle r="2" fill="#c9a84c"/></g>
+        </svg>
+      </div>
+
+      <p class="blessing-names">
+        <span style="font-size:13px;letter-spacing:3px;text-transform:uppercase;font-family:'Lato',sans-serif;color:var(--gold);font-style:normal;">Mis Padres</span><br>
+        <strong>José Luis Rojas Flores</strong>
+        <em style="font-family:'Pinyon Script',cursive;font-size:32px;color:var(--gold);font-style:normal;display:block;margin:2px 0;line-height:1.2;">y</em>
+        <strong>Evelia Vázquez Rosas</strong>
+        <br>
+        <span style="font-size:13px;letter-spacing:3px;text-transform:uppercase;font-family:'Lato',sans-serif;color:var(--gold);font-style:normal;">Mis Padrinos</span><br>
+        <strong>Francisco Flores Avendaño</strong>
+        <em style="font-family:'Pinyon Script',cursive;font-size:32px;color:var(--gold);font-style:normal;display:block;margin:2px 0;line-height:1.2;">y</em>
+        <strong>Alma Delia Rojas Flores</strong>
+      </p>
+
+      <div style="position:relative;margin:20px 0 10px;">
+        <svg width="100%" height="30" viewBox="0 0 300 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="15" x2="300" y2="15" stroke="#c9a84c" stroke-width=".8" opacity=".5"/>
+          <g transform="translate(50,15)"><circle r="4" fill="#f2c4ce"/><circle r="2" fill="#c9a84c"/></g>
+          <g transform="translate(150,15)"><circle r="5" fill="#f9dce3"/><circle r="2.5" fill="#e8cc7a"/></g>
+          <g transform="translate(250,15)"><circle r="4" fill="#f2c4ce"/><circle r="2" fill="#c9a84c"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ CONFIRMACIÓN ════════════ -->
+  <section class="section" id="s-rsvp">
+    <div class="section-inner rsvp-section">
+
+      <!-- Flores animadas fondo RSVP -->
+      <div class="flower" style="position:absolute;top:-20px;left:-10px;transform:scale(.5);opacity:.5;animation-delay:1s;">
+        <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9" transform="rotate(60 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" opacity=".85" transform="rotate(120 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" opacity=".85" transform="rotate(180 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9" transform="rotate(240 45 45)"/>
+          <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" opacity=".85" transform="rotate(300 45 45)"/>
+          <circle cx="45" cy="45" r="12" fill="#e8cc7a"/>
+        </svg>
+      </div>
+
+      <p class="section-label">Celebración</p>
+      <p class="rsvp-intro">Te esperamos</p>
+      <p class="rsvp-sub">Tu presencia hará este día aún más especial</p>
+
+      <hr class="gold-hr">
+
+      <p class="section-text" style="margin-bottom:30px;font-size:16px;">
+        Por favor confirma tu asistencia<br>para preparar todo con amor
+      </p>
+
+      <a href="https://wa.me/522411251291?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Brisa%20Cristel%20%F0%9F%8C%B8"
+         class="btn-rsvp" target="_blank">
+        ✉&nbsp; Confirmar Asistencia
+      </a>
+    </div>
+  </section>
+
+  <!-- ════════════ LUGAR ════════════ -->
+  <section class="section" id="s-venue">
+    <div class="section-inner venue-card">
+      <p class="section-label">Recepción</p>
+      <h2 class="section-title">El Festejo</h2>
+
+      <div style="font-size:32px;margin:8px 0;">
+        <svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;">
+          <path d="M18 3C11.9 3 7 7.9 7 14c0 8.25 11 19 11 19s11-10.75 11-19c0-6.1-4.9-11-11-11zm0 14.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" fill="none" stroke="#c9a84c" stroke-width="1.4"/>
+        </svg>
+      </div>
+
+      <h3 class="venue-name">Salón Alfiles</h3>
+      <p class="venue-addr">
+        Calle 16 de Septiembre<br>
+        San Andrés Ahuashuatepec<br>
+        Tzompantepec
+      </p>
+      <p class="venue-ref">Frente a la gasolinera</p>
+
+      <hr class="gold-hr">
+
+      <p class="section-text" style="font-size:15px;margin-bottom:14px;">
+        Nos reuniremos para celebrar con alegría<br>y compartir juntos este momento tan especial.
+      </p>
+
+      <div class="passes-badge">
+        🌸 &nbsp;Número de pases: <strong>1</strong>&nbsp; 🌸
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ CIERRE ════════════ -->
+  <div class="closing" id="s-closing">
+    <div class="divider-ornament" style="margin:0 auto 22px;">
+      <div class="line"></div>
+      <div class="diamond"></div>
+      <div class="line r"></div>
+    </div>
+    <div class="closing-name">Brisa Cristel</div>
+    <p class="closing-note">Con amor y gratitud · Julio 2026</p>
+
+    <!-- Flores cierre -->
+    <div style="margin-top:30px;display:flex;justify-content:center;gap:16px;opacity:.7;">
+      <svg width="32" height="32" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9" transform="rotate(72 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" opacity=".85" transform="rotate(144 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" opacity=".85" transform="rotate(216 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9" transform="rotate(288 45 45)"/>
+        <circle cx="45" cy="45" r="12" fill="#e8cc7a"/><circle cx="45" cy="45" r="7" fill="#c9a84c"/>
+      </svg>
+      <svg width="24" height="24" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" opacity=".9"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" opacity=".9" transform="rotate(90 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" opacity=".9" transform="rotate(180 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#e8a0b0" opacity=".9" transform="rotate(270 45 45)"/>
+        <circle cx="45" cy="45" r="10" fill="#f5e9c4"/><circle cx="45" cy="45" r="5" fill="#c9a84c"/>
+      </svg>
+      <svg width="32" height="32" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9" transform="rotate(72 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" opacity=".85" transform="rotate(144 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f9dce3" opacity=".85" transform="rotate(216 45 45)"/>
+        <ellipse cx="45" cy="22" rx="9" ry="19" fill="#f2c4ce" opacity=".9" transform="rotate(288 45 45)"/>
+        <circle cx="45" cy="45" r="12" fill="#e8cc7a"/><circle cx="45" cy="45" r="7" fill="#c9a84c"/>
+      </svg>
+    </div>
+  </div>
+
+</div><!-- /invitation -->
+
+<script>
+// ── PARTÍCULAS DORADAS ─────────────────────────────────────────
+(function () {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const COLORS = [
+    'rgba(201,168,76,',
+    'rgba(232,204,122,',
+    'rgba(245,233,196,',
+    'rgba(242,196,206,',
+  ];
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function createParticle() {
+    const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    return {
+      x: rand(0, W),
+      y: rand(H, H + 40),
+      r: rand(.8, 2.4),
+      speed: rand(.25, .7),
+      drift: rand(-.2, .2),
+      alpha: rand(.3, .85),
+      color,
+      twinkle: rand(0, Math.PI * 2),
+      twinkleSpeed: rand(.01, .03),
+      shape: Math.random() < .3 ? 'diamond' : 'circle',
+    };
+  }
+
+  for (let i = 0; i < 70; i++) {
+    const p = createParticle();
+    p.y = rand(0, H);
+    particles.push(p);
+  }
+
+  function drawParticle(p) {
+    const a = p.alpha * (.6 + .4 * Math.sin(p.twinkle));
+    ctx.fillStyle = p.color + a + ')';
+    ctx.beginPath();
+    if (p.shape === 'diamond') {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(Math.PI / 4);
+      ctx.rect(-p.r, -p.r, p.r * 2, p.r * 2);
+      ctx.restore();
+    } else {
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    }
+    ctx.fill();
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.y -= p.speed;
+      p.x += p.drift;
+      p.twinkle += p.twinkleSpeed;
+      if (p.y < -10) {
+        Object.assign(p, createParticle());
+      }
+      drawParticle(p);
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+// ── SCROLL REVEAL ──────────────────────────────────────────────
+(function () {
+  const els = document.querySelectorAll('.section, .closing');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: .12 });
+  els.forEach(el => io.observe(el));
+})();
+
+// ── TYPEWRITER PARA FECHA ──────────────────────────────────────
+(function () {
+  // Pequeño shimmer extra sobre el nombre
+  const title = document.querySelector('.cover-title');
+  if (title) {
+    title.addEventListener('animationiteration', () => {
+      title.style.filter = 'drop-shadow(0 0 8px rgba(201,168,76,.6))';
+      setTimeout(() => title.style.filter = '', 400);
+    });
+  }
+})();
+
+// ── PARALLAX SUTIL EN FLORES ───────────────────────────────────
+(function () {
+  const flowers = document.querySelectorAll('.cover .flower');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    flowers.forEach((f, i) => {
+      const factor = (i % 2 === 0 ? .07 : -.05);
+      f.style.transform = (f.style.transform || '').replace(/translateY\([^)]*\)/, '')
+        + ` translateY(${y * factor}px)`;
+    });
+  }, { passive: true });
+})();
+</script>
+
+</body>
+</html>
